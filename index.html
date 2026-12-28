@@ -1,118 +1,2090 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Salah Atallah | Computer Engineer, Networks and Security</title>
-<meta name="description" content="Portfolio of Salah Atallah, a Computer Engineering student specializing in systems, networks, cybersecurity, cloud and infrastructure.">
-<link rel="canonical" href="https://salcorp.org/">
-<meta property="og:title" content="Salah Atallah | Computer Engineer">
-<meta property="og:description" content="Systems, networks, cybersecurity and cloud projects.">
-<meta property="og:url" content="https://salcorp.org/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:#f5f7fa;--card:#fff;--text:#14213d;--muted:#4f5d75;--line:#d5dbe6;--accent:#1d4ed8;--on:#fff}
-@media(prefers-color-scheme:dark){:root{--bg:#0e1626;--card:#162136;--text:#e8edf7;--muted:#a9b5cc;--line:#2b3956;--accent:#7cabff;--on:#0e1626}}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:7rem}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{background:var(--bg);color:var(--text);font:1rem/1.65 "IBM Plex Sans",system-ui,sans-serif}
-a{color:var(--accent)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.wrap{width:min(100% - 2rem,64rem);margin-inline:auto}
-header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:1}
-header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;column-gap:1rem;padding-block:.5rem}
-nav{display:flex;flex-wrap:wrap;column-gap:1.25rem}
-header a{text-decoration:none;padding-block:.6rem;color:var(--text)}
-.brand{font-weight:700}
-.hero{display:grid;gap:2rem;padding-block:3rem;align-items:center}
-h1{font-size:clamp(2.1rem,7vw,3.6rem);line-height:1.1;margin-bottom:1rem}
-h2{font-size:1.7rem;margin-bottom:1.25rem}
-h3{font-size:1.1rem;line-height:1.35;margin-bottom:.4rem}
-p{color:var(--muted);max-width:65ch}
-.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
-.btn{display:inline-block;padding:.75rem 1.2rem;border:2px solid var(--accent);border-radius:6px;text-decoration:none;font-weight:500}
-.btn.main{background:var(--accent);color:var(--on)}
-pre{font:.9rem/1.7 "IBM Plex Mono",monospace;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1.25rem;white-space:pre-wrap}
-section{padding-block:2.5rem;border-top:1px solid var(--line)}
-.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}
-article{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1.25rem}
-.tags{margin-top:.75rem;font-size:.85rem;color:var(--accent)}
-.job{border-left:3px solid var(--accent);padding-left:1rem;margin-bottom:1.5rem}
-footer{padding-block:2rem;border-top:1px solid var(--line)}
-@media(min-width:52rem){.hero{grid-template-columns:3fr 2fr;padding-block:5rem}html{scroll-padding-top:4.5rem}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Salah | Computer Engineer & Cybersecurity Enthusiast</title>
+
+    <meta name="description"
+          content="Portfolio of Salah, a Computer Engineering student specializing in Systems, Networks, Cybersecurity, Cloud and Infrastructure.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        /* =========================================================
+           GLOBAL
+        ========================================================= */
+
+        :root {
+            --bg: #070b14;
+            --bg-secondary: #0c1220;
+            --card: rgba(16, 24, 40, 0.75);
+            --card-solid: #101828;
+
+            --text: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+
+            --accent: #38bdf8;
+            --accent-secondary: #818cf8;
+            --accent-dark: #0284c7;
+
+            --border: rgba(148, 163, 184, 0.13);
+
+            --success: #22c55e;
+
+            --max-width: 1150px;
+
+            --radius: 18px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background:
+                radial-gradient(
+                    circle at 20% 10%,
+                    rgba(56, 189, 248, 0.08),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 80% 30%,
+                    rgba(129, 140, 248, 0.08),
+                    transparent 30%
+                ),
+                var(--bg);
+
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        .container {
+            width: min(90%, var(--max-width));
+            margin: auto;
+        }
+
+        section {
+            padding: 100px 0;
+            scroll-margin-top: 80px;
+        }
+
+        /* =========================================================
+           BACKGROUND
+        ========================================================= */
+
+        .grid-background {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+
+            background-image:
+                linear-gradient(
+                    rgba(255,255,255,0.025) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(255,255,255,0.025) 1px,
+                    transparent 1px
+                );
+
+            background-size: 50px 50px;
+
+            mask-image: linear-gradient(
+                to bottom,
+                black,
+                transparent 90%
+            );
+        }
+
+        .glow {
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.12;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .glow-one {
+            background: var(--accent);
+            top: 10%;
+            left: -150px;
+        }
+
+        .glow-two {
+            background: var(--accent-secondary);
+            right: -150px;
+            top: 50%;
+        }
+
+        /* =========================================================
+           NAVBAR
+        ========================================================= */
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+
+            height: 72px;
+
+            background: rgba(7, 11, 20, 0.75);
+            backdrop-filter: blur(18px);
+
+            border-bottom: 1px solid var(--border);
+
+            z-index: 1000;
+        }
+
+        .nav-container {
+            height: 100%;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+
+            transition: 0.25s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-button {
+            padding: 9px 17px;
+
+            border: 1px solid rgba(56,189,248,0.35);
+            border-radius: 8px;
+
+            color: var(--accent) !important;
+
+            background: rgba(56,189,248,0.05);
+        }
+
+        /* =========================================================
+           HERO
+        ========================================================= */
+
+        #home {
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+
+            padding-top: 120px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 60px;
+
+            align-items: center;
+        }
+
+        .terminal-label {
+            font-family: "JetBrains Mono", monospace;
+
+            color: var(--accent);
+            font-size: 14px;
+
+            margin-bottom: 18px;
+        }
+
+        .terminal-label::before {
+            content: "> ";
+            color: var(--success);
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 7vw, 76px);
+            line-height: 1.05;
+
+            letter-spacing: -3px;
+
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(
+                120deg,
+                var(--accent),
+                var(--accent-secondary)
+            );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+
+            color: transparent;
+        }
+
+        .hero-description {
+            max-width: 650px;
+
+            color: var(--text-secondary);
+
+            font-size: 18px;
+            line-height: 1.8;
+
+            margin-bottom: 35px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 13px 22px;
+
+            border-radius: 10px;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: 0.25s;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #02131c;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 35px rgba(56,189,248,0.2);
+        }
+
+        .btn-secondary {
+            border: 1px solid var(--border);
+            color: var(--text);
+            background: rgba(255,255,255,0.03);
+        }
+
+        .btn-secondary:hover {
+            border-color: rgba(56,189,248,0.4);
+            color: var(--accent);
+        }
+
+        /* =========================================================
+           TERMINAL
+        ========================================================= */
+
+        .terminal {
+            background: #080d17;
+
+            border: 1px solid var(--border);
+
+            border-radius: 16px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 30px 80px rgba(0,0,0,0.35),
+                0 0 50px rgba(56,189,248,0.05);
+        }
+
+        .terminal-header {
+            height: 38px;
+
+            display: flex;
+            align-items: center;
+
+            padding: 0 15px;
+
+            border-bottom: 1px solid var(--border);
+
+            background: rgba(255,255,255,0.025);
+        }
+
+        .terminal-dot {
+            width: 9px;
+            height: 9px;
+
+            border-radius: 50%;
+
+            margin-right: 6px;
+        }
+
+        .terminal-title {
+            margin-left: 10px;
+
+            font-family: "JetBrains Mono", monospace;
+
+            font-size: 11px;
+
+            color: var(--text-muted);
+        }
+
+        .terminal-body {
+            padding: 25px;
+
+            font-family: "JetBrains Mono", monospace;
+            font-size: 13px;
+
+            line-height: 2;
+        }
+
+        .terminal-line {
+            color: var(--text-secondary);
+        }
+
+        .terminal-command {
+            color: var(--accent);
+        }
+
+        .terminal-value {
+            color: #c4b5fd;
+        }
+
+        /* =========================================================
+           SECTION HEADERS
+        ========================================================= */
+
+        .section-header {
+            margin-bottom: 50px;
+        }
+
+        .section-number {
+            font-family: "JetBrains Mono", monospace;
+
+            color: var(--accent);
+
+            font-size: 13px;
+
+            margin-bottom: 10px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(30px, 5vw, 46px);
+
+            letter-spacing: -1.5px;
+
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            max-width: 650px;
+
+            color: var(--text-secondary);
+        }
+
+        /* =========================================================
+           ABOUT
+        ========================================================= */
+
+        .about-grid {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 60px;
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+
+            margin-bottom: 20px;
+
+            font-size: 16px;
+        }
+
+        .about-highlight {
+            border-left: 2px solid var(--accent);
+
+            padding-left: 20px;
+
+            margin-top: 30px;
+
+            color: var(--text);
+        }
+
+        .stats {
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 15px;
+        }
+
+        .stat-card {
+            padding: 25px;
+
+            border: 1px solid var(--border);
+
+            border-radius: var(--radius);
+
+            background: var(--card);
+
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-card h3 {
+            font-size: 28px;
+
+            color: var(--accent);
+
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            color: var(--text-secondary);
+
+            font-size: 13px;
+        }
+
+        /* =========================================================
+           SKILLS
+        ========================================================= */
+
+        .skills-grid {
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 18px;
+        }
+
+        .skill-card {
+            padding: 28px;
+
+            border: 1px solid var(--border);
+
+            border-radius: var(--radius);
+
+            background: var(--card);
+
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+
+            border-color: rgba(56,189,248,0.3);
+
+            background: rgba(20,30,50,0.8);
+        }
+
+        .skill-icon {
+            font-size: 25px;
+
+            margin-bottom: 15px;
+        }
+
+        .skill-card h3 {
+            font-size: 17px;
+
+            margin-bottom: 10px;
+        }
+
+        .skill-card p {
+            color: var(--text-secondary);
+
+            font-size: 13px;
+
+            line-height: 1.7;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+
+            gap: 7px;
+
+            margin-top: 17px;
+        }
+
+        .tag {
+            font-family: "JetBrains Mono", monospace;
+
+            font-size: 10px;
+
+            padding: 5px 8px;
+
+            border-radius: 5px;
+
+            background: rgba(56,189,248,0.07);
+
+            border: 1px solid rgba(56,189,248,0.12);
+
+            color: #7dd3fc;
+        }
+
+        /* =========================================================
+           PROJECTS
+        ========================================================= */
+
+        .projects-grid {
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 22px;
+        }
+
+        .project-card {
+            position: relative;
+
+            padding: 32px;
+
+            min-height: 320px;
+
+            display: flex;
+            flex-direction: column;
+
+            border: 1px solid var(--border);
+
+            border-radius: var(--radius);
+
+            background: var(--card);
+
+            overflow: hidden;
+
+            transition: 0.3s;
+        }
+
+        .project-card::after {
+            content: "";
+
+            position: absolute;
+
+            width: 180px;
+            height: 180px;
+
+            border-radius: 50%;
+
+            background: var(--accent);
+
+            filter: blur(100px);
+
+            opacity: 0;
+
+            right: -100px;
+            top: -100px;
+
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+
+            border-color: rgba(56,189,248,0.3);
+        }
+
+        .project-card:hover::after {
+            opacity: 0.08;
+        }
+
+        .project-number {
+            font-family: "JetBrains Mono", monospace;
+
+            color: var(--accent);
+
+            font-size: 12px;
+
+            margin-bottom: 20px;
+        }
+
+        .project-card h3 {
+            font-size: 22px;
+
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            color: var(--text-secondary);
+
+            font-size: 14px;
+
+            line-height: 1.7;
+
+            flex: 1;
+        }
+
+        .project-tech {
+            margin-top: 25px;
+
+            display: flex;
+            flex-wrap: wrap;
+
+            gap: 7px;
+        }
+
+        /* =========================================================
+           EXPERIENCE
+        ========================================================= */
+
+        .timeline {
+            position: relative;
+
+            max-width: 850px;
+        }
+
+        .timeline::before {
+            content: "";
+
+            position: absolute;
+
+            left: 8px;
+            top: 10px;
+            bottom: 10px;
+
+            width: 1px;
+
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+
+            padding-left: 40px;
+
+            margin-bottom: 45px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+
+            left: 3px;
+            top: 7px;
+
+            width: 11px;
+            height: 11px;
+
+            border-radius: 50%;
+
+            background: var(--accent);
+
+            box-shadow: 0 0 15px rgba(56,189,248,0.4);
+        }
+
+        .timeline-date {
+            font-family: "JetBrains Mono", monospace;
+
+            color: var(--accent);
+
+            font-size: 11px;
+
+            margin-bottom: 7px;
+        }
+
+        .timeline-item h3 {
+            font-size: 20px;
+
+            margin-bottom: 3px;
+        }
+
+        .timeline-company {
+            color: var(--text-secondary);
+
+            font-size: 14px;
+
+            margin-bottom: 12px;
+        }
+
+        .timeline-item p {
+            color: var(--text-secondary);
+
+            font-size: 14px;
+
+            max-width: 700px;
+        }
+
+        /* =========================================================
+           EDUCATION
+        ========================================================= */
+
+        .education-card {
+            max-width: 850px;
+
+            padding: 35px;
+
+            border: 1px solid var(--border);
+
+            border-radius: var(--radius);
+
+            background: var(--card);
+
+            display: flex;
+
+            gap: 25px;
+
+            align-items: flex-start;
+        }
+
+        .education-icon {
+            font-size: 35px;
+        }
+
+        .education-card h3 {
+            font-size: 21px;
+
+            margin-bottom: 7px;
+        }
+
+        .education-card .university {
+            color: var(--accent);
+
+            font-size: 14px;
+
+            margin-bottom: 10px;
+        }
+
+        .education-card p {
+            color: var(--text-secondary);
+
+            font-size: 14px;
+        }
+
+        /* =========================================================
+           SECURITY / PHILOSOPHY
+        ========================================================= */
+
+        .security-box {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 40px;
+
+            padding: 45px;
+
+            border: 1px solid rgba(56,189,248,0.15);
+
+            border-radius: 22px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(56,189,248,0.05),
+                    rgba(129,140,248,0.03)
+                );
+        }
+
+        .security-box h3 {
+            font-size: 26px;
+
+            margin-bottom: 15px;
+        }
+
+        .security-box p {
+            color: var(--text-secondary);
+
+            font-size: 15px;
+        }
+
+        .security-list {
+            display: grid;
+
+            gap: 12px;
+        }
+
+        .security-list div {
+            padding: 12px 15px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 9px;
+
+            background: rgba(255,255,255,0.02);
+
+            color: var(--text-secondary);
+
+            font-size: 13px;
+
+            font-family: "JetBrains Mono", monospace;
+        }
+
+        .security-list span {
+            color: var(--success);
+
+            margin-right: 8px;
+        }
+
+        /* =========================================================
+           CONTACT
+        ========================================================= */
+
+        #contact {
+            padding-bottom: 50px;
+        }
+
+        .contact-box {
+            text-align: center;
+
+            max-width: 750px;
+
+            margin: auto;
+        }
+
+        .contact-box h2 {
+            font-size: clamp(35px, 6vw, 55px);
+
+            letter-spacing: -2px;
+
+            margin-bottom: 20px;
+        }
+
+        .contact-box p {
+            color: var(--text-secondary);
+
+            margin-bottom: 30px;
+        }
+
+        .contact-links {
+            display: flex;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+
+            gap: 12px;
+        }
+
+        .contact-link {
+            padding: 11px 17px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 8px;
+
+            color: var(--text-secondary);
+
+            font-size: 13px;
+
+            transition: 0.25s;
+        }
+
+        .contact-link:hover {
+            color: var(--accent);
+
+            border-color: rgba(56,189,248,0.3);
+        }
+
+        /* =========================================================
+           FOOTER
+        ========================================================= */
+
+        footer {
+            border-top: 1px solid var(--border);
+
+            padding: 25px 0;
+
+            color: var(--text-muted);
+
+            font-family: "JetBrains Mono", monospace;
+
+            font-size: 11px;
+
+            text-align: center;
+        }
+
+        /* =========================================================
+           MOBILE
+        ========================================================= */
+
+        @media (max-width: 850px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero,
+            .about-grid,
+            .security-box {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                gap: 40px;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+        }
+
+        @media (max-width: 550px) {
+
+            section {
+                padding: 75px 0;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .security-box {
+                padding: 28px;
+            }
+
+            .education-card {
+                flex-direction: column;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+    </style>
 </head>
+
+
 <body>
-<header><div class="wrap">
-  <a class="brand" href="#home">Salah Atallah</a>
-  <nav aria-label="Main"><a href="#projects">Projects</a><a href="lab.html">Lab</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-</div></header>
 
-<main class="wrap" id="home">
-<div class="hero">
-  <div>
-    <h1>Building systems. Securing what matters.</h1>
-    <p>I’m Salah, a Computer Engineering student specializing in Systems and Networks Engineering, with a strong interest in cybersecurity, infrastructure, cloud and secure system architecture.</p>
-    <div class="actions"><a class="btn main" href="#projects">View my projects</a><a class="btn" href="#contact">Get in touch</a></div>
-  </div>
-  <pre aria-label="Profile summary">$ whoami
-salah
-$ cat focus.txt
-Systems &amp; Networks
-Cybersecurity
-Cloud &amp; Infrastructure
-$ status
-learning &amp; building</pre>
-</div>
+    <!-- Background -->
+    <div class="grid-background"></div>
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
 
-<section id="projects">
-<h2>Projects</h2>
-<div class="grid">
-<article><h3>Smart Traffic Congestion Prediction</h3><p>A cloud-based system that processes vehicle telemetry and predicts whether a road zone will become congested within the next 10 minutes.</p><p class="tags">Azure IoT Hub, Azure ML, Azure SQL, Data Lake, .NET</p></article>
-<article><h3>Secure Emergency Response Architecture</h3><p>A final-year project designing a secure, resilient platform that connects emergency reports with ambulance and EMS services.</p><p class="tags">Kubernetes, MFA, encryption, replication, backup</p></article>
-<article><h3>AI-Assisted Malware Detection Lab</h3><p>A controlled lab for simulating malware behavior and classifying it with machine learning, focused on defensive analysis.</p><p class="tags">Python, Linux, Scikit-learn</p></article>
-<article><h3>Virtual Network Security Lab</h3><p>A virtualized network for experimenting with firewalls, routing, VLANs, authentication, Active Directory, mail and VPN.</p><p class="tags">pfSense, Ubuntu, Windows Server, LDAP, WireGuard</p></article>
-<article><h3>Linux Process and Scheduling Labs</h3><p>System programming experiments with process creation, parent-child relationships and scheduling policies.</p><p class="tags">C, Linux, fork(), wait(), SCHED_FIFO, SCHED_RR</p></article>
-<article><h3>Linux Kernel Module</h3><p>A kernel programming exercise covering module initialization, cleanup, logging and Makefile-based builds.</p><p class="tags">C, Linux kernel, Makefile</p></article>
-</div>
-</section>
 
-<section id="experience">
-<h2>Experience and education</h2>
-<div class="job"><h3>IT / Technical Experience, Sodetel (current)</h3><p>Developing practical experience with IT systems, networking, infrastructure and technical operations in a telecommunications environment.</p></div>
-<div class="job"><h3>Security Analyst Intern, Central Bank of Lebanon</h3><p>Exposure to cybersecurity operations, security analysis and the challenges of protecting organizational systems.</p></div>
-<div class="job"><h3>Bachelor of Engineering in Computer Engineering</h3><p>Systems and Networks Engineering, final year.</p></div>
-</section>
+    <!-- =========================================================
+         NAVIGATION
+    ========================================================== -->
 
-<section id="skills">
-<h2>Skills</h2>
-<div class="grid">
-<article><h3>Systems</h3><p>Linux, Ubuntu, C, processes, scheduling, VMware, VirtualBox</p></article>
-<article><h3>Cybersecurity</h3><p>Network security, threat modeling, MITRE ATT&amp;CK, GRC, IAM, encryption, malware concepts</p></article>
-<article><h3>Networking</h3><p>TCP/IP, routing, firewalls, VLAN, VPN, DNS, DHCP, pfSense</p></article>
-<article><h3>Cloud and Azure</h3><p>Azure IoT Hub, Azure ML, SQL, data pipelines</p></article>
-<article><h3>Infrastructure and DevOps</h3><p>Docker, Kubernetes concepts, Git, replication, backups</p></article>
-<article><h3>Development</h3><p>C, Python, C#, .NET, HTML/CSS, APIs, automation</p></article>
-</div>
-</section>
+    <nav>
 
-<section id="about">
-<h2>About</h2>
-<p>I like projects where the challenge is not only building an application, but understanding the infrastructure behind it and making the whole system reliable and secure. Security should be designed in from the architecture stage, not added later. My approach is simple: understand the system first, then secure it.</p>
-</section>
+        <div class="container nav-container">
 
-<section id="contact">
-<h2>Contact</h2>
-<p>Interested in security, systems, networking or infrastructure? Feel free to reach out.</p>
-<div class="actions">
-<a class="btn main" href="mailto:salah@salcorp.org">Email me</a>
-<a class="btn" href="https://github.com/Salaha1">GitHub</a>
-<a class="btn" href="https://www.linkedin.com/in/salah-atallah-053253240/">LinkedIn</a>
-</div>
-</section>
-</main>
-<footer><div class="wrap"><p>© Salah Atallah</p></div></footer>
+            <a href="#home" class="logo">
+                salah<span>.dev</span>
+            </a>
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="#about">About</a>
+                </li>
+
+                <li>
+                    <a href="#skills">Skills</a>
+                </li>
+
+                <li>
+                    <a href="#projects">Projects</a>
+                </li>
+
+                <li>
+                    <a href="#experience">Experience</a>
+                </li>
+
+                <li>
+                    <a href="#contact" class="nav-button">
+                        Contact
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =========================================================
+         HERO
+    ========================================================== -->
+
+    <section id="home">
+
+        <div class="container hero">
+
+            <div>
+
+                <div class="terminal-label">
+                    computer_engineer
+                </div>
+
+                <h1>
+                    Building systems.<br>
+                    <span>Securing what matters.</span>
+                </h1>
+
+                <p class="hero-description">
+                    I'm Salah, a Computer Engineering student specializing
+                    in Systems & Networks Engineering, with a strong interest
+                    in cybersecurity, infrastructure, cloud technologies and
+                    secure system architecture.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#projects" class="btn btn-primary">
+                        View My Projects
+                    </a>
+
+                    <a href="#contact" class="btn btn-secondary">
+                        Get In Touch
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Terminal -->
+
+            <div class="terminal">
+
+                <div class="terminal-header">
+
+                    <div class="terminal-dot"></div>
+                    <div class="terminal-dot"></div>
+                    <div class="terminal-dot"></div>
+
+                    <span class="terminal-title">
+                        salah@portfolio:~
+                    </span>
+
+                </div>
+
+                <div class="terminal-body">
+
+                    <div class="terminal-line">
+                        <span class="terminal-command">$ whoami</span>
+                    </div>
+
+                    <div class="terminal-line">
+                        salah
+                    </div>
+
+                    <br>
+
+                    <div class="terminal-line">
+                        <span class="terminal-command">$ cat role.txt</span>
+                    </div>
+
+                    <div class="terminal-line">
+                        <span class="terminal-value">
+                            Computer Engineer
+                        </span>
+                    </div>
+
+                    <br>
+
+                    <div class="terminal-line">
+                        <span class="terminal-command">$ cat focus.txt</span>
+                    </div>
+
+                    <div class="terminal-line">
+                        Systems & Networks
+                    </div>
+
+                    <div class="terminal-line">
+                        Cybersecurity
+                    </div>
+
+                    <div class="terminal-line">
+                        Cloud & Infrastructure
+                    </div>
+
+                    <br>
+
+                    <div class="terminal-line">
+                        <span class="terminal-command">$ status</span>
+                    </div>
+
+                    <div class="terminal-line">
+                        <span style="color:#22c55e;">
+                            ● learning & building
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         ABOUT
+    ========================================================== -->
+
+    <section id="about">
+
+        <div class="container">
+
+            <div class="section-header">
+
+                <div class="section-number">
+                    01 / ABOUT
+                </div>
+
+                <h2>
+                    More than just code.
+                </h2>
+
+                <p>
+                    My focus is on understanding how complete systems work,
+                    how they communicate, and how they can be protected.
+                </p>
+
+            </div>
+
+
+            <div class="about-grid">
+
+                <div class="about-text">
+
+                    <p>
+                        I am a Computer Engineering student currently
+                        completing my Bachelor of Engineering, specializing
+                        in Systems and Networks Engineering.
+                    </p>
+
+                    <p>
+                        My interests sit at the intersection of
+                        cybersecurity, networking, Linux systems,
+                        infrastructure, cloud computing and secure
+                        architecture.
+                    </p>
+
+                    <p>
+                        I enjoy working on projects where the challenge is
+                        not only to build an application, but to understand
+                        the infrastructure behind it and make the entire
+                        system reliable and secure.
+                    </p>
+
+                    <div class="about-highlight">
+
+                        My approach is simple:
+                        <strong>
+                            understand the system first,
+                            then secure it.
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stats">
+
+                    <div class="stat-card">
+
+                        <h3>BE</h3>
+
+                        <p>
+                            Computer Engineering
+                        </p>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <h3>Sys</h3>
+
+                        <p>
+                            Systems & Networks
+                        </p>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <h3>Sec</h3>
+
+                        <p>
+                            Cybersecurity Focus
+                        </p>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <h3>∞</h3>
+
+                        <p>
+                            Always Learning
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         SKILLS
+    ========================================================== -->
+
+    <section id="skills">
+
+        <div class="container">
+
+            <div class="section-header">
+
+                <div class="section-number">
+                    02 / SKILLS
+                </div>
+
+                <h2>
+                    Technical toolkit.
+                </h2>
+
+                <p>
+                    Technologies and concepts I've worked with through
+                    university projects, labs and practical experimentation.
+                </p>
+
+            </div>
+
+
+            <div class="skills-grid">
+
+
+                <!-- Systems -->
+
+                <div class="skill-card">
+
+                    <div class="skill-icon">
+                        🖥️
+                    </div>
+
+                    <h3>
+                        Systems Engineering
+                    </h3>
+
+                    <p>
+                        Operating systems, Linux administration,
+                        processes, scheduling, virtualization and
+                        system-level programming.
+                    </p>
+
+                    <div class="tags">
+
+                        <span class="tag">Linux</span>
+                        <span class="tag">Ubuntu</span>
+                        <span class="tag">C</span>
+                        <span class="tag">VMware</span>
+                        <span class="tag">VirtualBox</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Cybersecurity -->
+
+                <div class="skill-card">
+
+                    <div class="skill-icon">
+                        🔐
+                    </div>
+
+                    <h3>
+                        Cybersecurity
+                    </h3>
+
+                    <p>
+                        Security analysis, network security, threat
+                        modeling, malware concepts, authentication,
+                        encryption and defensive security.
+                    </p>
+
+                    <div class="tags">
+
+                        <span class="tag">MITRE ATT&CK</span>
+                        <span class="tag">Security</span>
+                        <span class="tag">GRC</span>
+                        <span class="tag">Malware</span>
+                        <span class="tag">IAM</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Networking -->
+
+                <div class="skill-card">
+
+                    <div class="skill-icon">
+                        🌐
+                    </div>
+
+                    <h3>
+                        Networking
+                    </h3>
+
+                    <p>
+                        Network architecture, routing, firewalls,
+                        VLANs, VPNs, DNS, DHCP and infrastructure
+                        troubleshooting.
+                    </p>
+
+                    <div class="tags">
+
+                        <span class="tag">TCP/IP</span>
+                        <span class="tag">VLAN</span>
+                        <span class="tag">VPN</span>
+                        <span class="tag">pfSense</span>
+                        <span class="tag">DNS</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Cloud -->
+
+                <div class="skill-card">
+
+                    <div class="skill-icon">
+                        ☁️
+                    </div>
+
+                    <h3>
+                        Cloud & Azure
+                    </h3>
+
+                    <p>
+                        Cloud-based architectures, data pipelines,
+                        Azure services, machine learning workflows
+                        and cloud application infrastructure.
+                    </p>
+
+                    <div class="tags">
+
+                        <span class="tag">Azure</span>
+                        <span class="tag">IoT Hub</span>
+                        <span class="tag">Azure ML</span>
+                        <span class="tag">SQL</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DevOps -->
+
+                <div class="skill-card">
+
+                    <div class="skill-icon">
+                        ⚙️
+                    </div>
+
+                    <h3>
+                        Infrastructure & DevOps
+                    </h3>
+
+                    <p>
+                        Containerized environments, virtualization,
+                        Kubernetes concepts, replication, backups
+                        and resilient architectures.
+                    </p>
+
+                    <div class="tags">
+
+                        <span class="tag">Docker</span>
+                        <span class="tag">Kubernetes</span>
+                        <span class="tag">Git</span>
+                        <span class="tag">VMware</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Development -->
+
+                <div class="skill-card">
+
+                    <div class="skill-icon">
+                        💻
+                    </div>
+
+                    <h3>
+                        Development
+                    </h3>
+
+                    <p>
+                        Software development for system-oriented
+                        projects, APIs, dashboards, automation and
+                        security experiments.
+                    </p>
+
+                    <div class="tags">
+
+                        <span class="tag">C</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">C#</span>
+                        <span class="tag">.NET</span>
+                        <span class="tag">HTML/CSS</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         PROJECTS
+    ========================================================== -->
+
+    <section id="projects">
+
+        <div class="container">
+
+            <div class="section-header">
+
+                <div class="section-number">
+                    03 / PROJECTS
+                </div>
+
+                <h2>
+                    Things I've built.
+                </h2>
+
+                <p>
+                    A selection of academic, systems and cybersecurity
+                    projects I've worked on.
+                </p>
+
+            </div>
+
+
+            <div class="projects-grid">
+
+
+                <!-- Traffic -->
+
+                <div class="project-card">
+
+                    <div class="project-number">
+                        PROJECT_01
+                    </div>
+
+                    <h3>
+                        Smart Traffic Congestion Prediction
+                    </h3>
+
+                    <p>
+                        A cloud-based intelligent traffic monitoring and
+                        prediction system that processes vehicle telemetry
+                        and predicts whether a road zone will become
+                        congested within the next 10 minutes.
+                    </p>
+
+                    <div class="project-tech">
+
+                        <span class="tag">Azure IoT Hub</span>
+                        <span class="tag">Azure ML</span>
+                        <span class="tag">Azure SQL</span>
+                        <span class="tag">Data Lake</span>
+                        <span class="tag">.NET</span>
+                        <span class="tag">Machine Learning</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FYP -->
+
+                <div class="project-card">
+
+                    <div class="project-number">
+                        PROJECT_02
+                    </div>
+
+                    <h3>
+                        Secure Emergency Response Architecture
+                    </h3>
+
+                    <p>
+                        A final-year Computer Engineering project focused
+                        on designing a secure and resilient emergency
+                        response platform connecting emergency reports
+                        with ambulance and EMS services.
+                    </p>
+
+                    <div class="project-tech">
+
+                        <span class="tag">Kubernetes</span>
+                        <span class="tag">Security</span>
+                        <span class="tag">MFA</span>
+                        <span class="tag">Encryption</span>
+                        <span class="tag">Replication</span>
+                        <span class="tag">Backup</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Malware -->
+
+                <div class="project-card">
+
+                    <div class="project-number">
+                        PROJECT_03
+                    </div>
+
+                    <h3>
+                        AI-Assisted Malware Detection Lab
+                    </h3>
+
+                    <p>
+                        A controlled cybersecurity laboratory demonstrating
+                        malware behavior simulation and machine-learning-based
+                        classification. The environment focuses on defensive
+                        analysis rather than real malware deployment.
+                    </p>
+
+                    <div class="project-tech">
+
+                        <span class="tag">Python</span>
+                        <span class="tag">Linux</span>
+                        <span class="tag">Scikit-learn</span>
+                        <span class="tag">Cybersecurity</span>
+                        <span class="tag">AI</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Network Lab -->
+
+                <div class="project-card">
+
+                    <div class="project-number">
+                        PROJECT_04
+                    </div>
+
+                    <h3>
+                        Virtual Network Security Lab
+                    </h3>
+
+                    <p>
+                        A virtualized networking environment used to
+                        experiment with firewalls, routing, VLANs,
+                        authentication, Linux servers, Active Directory,
+                        mail infrastructure and VPN connectivity.
+                    </p>
+
+                    <div class="project-tech">
+
+                        <span class="tag">pfSense</span>
+                        <span class="tag">Ubuntu</span>
+                        <span class="tag">Windows Server</span>
+                        <span class="tag">LDAP</span>
+                        <span class="tag">WireGuard</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- OS -->
+
+                <div class="project-card">
+
+                    <div class="project-number">
+                        PROJECT_05
+                    </div>
+
+                    <h3>
+                        Linux Process & Scheduling Labs
+                    </h3>
+
+                    <p>
+                        System programming experiments involving process
+                        creation, parent-child relationships, scheduling
+                        policies and Linux kernel concepts.
+                    </p>
+
+                    <div class="project-tech">
+
+                        <span class="tag">C</span>
+                        <span class="tag">Linux</span>
+                        <span class="tag">fork()</span>
+                        <span class="tag">wait()</span>
+                        <span class="tag">SCHED_FIFO</span>
+                        <span class="tag">SCHED_RR</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Kernel -->
+
+                <div class="project-card">
+
+                    <div class="project-number">
+                        PROJECT_06
+                    </div>
+
+                    <h3>
+                        Linux Kernel Module
+                    </h3>
+
+                    <p>
+                        A low-level Linux kernel programming exercise
+                        demonstrating module initialization, cleanup,
+                        kernel logging and Makefile-based compilation.
+                    </p>
+
+                    <div class="project-tech">
+
+                        <span class="tag">Linux Kernel</span>
+                        <span class="tag">C</span>
+                        <span class="tag">Makefile</span>
+                        <span class="tag">Kernel Modules</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         EXPERIENCE
+    ========================================================== -->
+
+    <section id="experience">
+
+        <div class="container">
+
+            <div class="section-header">
+
+                <div class="section-number">
+                    04 / EXPERIENCE
+                </div>
+
+                <h2>
+                    Experience & growth.
+                </h2>
+
+                <p>
+                    Building practical experience alongside my engineering
+                    studies.
+                </p>
+
+            </div>
+
+
+            <div class="timeline">
+
+
+                <div class="timeline-item">
+
+                    <div class="timeline-dot"></div>
+
+                    <div class="timeline-date">
+                        CURRENT
+                    </div>
+
+                    <h3>
+                        IT / Technical Experience
+                    </h3>
+
+                    <div class="timeline-company">
+                        Sodetel
+                    </div>
+
+                    <p>
+                        Working in a telecommunications and technology
+                        environment while developing practical experience
+                        with IT systems, networking, infrastructure and
+                        technical operations.
+                    </p>
+
+                </div>
+
+
+                <div class="timeline-item">
+
+                    <div class="timeline-dot"></div>
+
+                    <div class="timeline-date">
+                        PREVIOUS EXPERIENCE
+                    </div>
+
+                    <h3>
+                        Security Analyst Internship
+                    </h3>
+
+                    <div class="timeline-company">
+                        Central Bank of Lebanon
+                    </div>
+
+                    <p>
+                        Gained exposure to cybersecurity operations,
+                        security analysis and the practical challenges
+                        involved in protecting organizational systems.
+                    </p>
+
+                </div>
+
+
+                <div class="timeline-item">
+
+                    <div class="timeline-dot"></div>
+
+                    <div class="timeline-date">
+                        UNIVERSITY
+                    </div>
+
+                    <h3>
+                        Computer Engineering Projects
+                    </h3>
+
+                    <div class="timeline-company">
+                        Systems & Networks Engineering
+                    </div>
+
+                    <p>
+                        Developed projects and laboratory environments
+                        covering operating systems, networking, cloud
+                        computing, cybersecurity, machine learning and
+                        infrastructure.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         EDUCATION
+    ========================================================== -->
+
+    <section id="education">
+
+        <div class="container">
+
+            <div class="section-header">
+
+                <div class="section-number">
+                    05 / EDUCATION
+                </div>
+
+                <h2>
+                    Education.
+                </h2>
+
+            </div>
+
+
+            <div class="education-card">
+
+                <div class="education-icon">
+                    🎓
+                </div>
+
+                <div>
+
+                    <h3>
+                        Bachelor of Engineering in Computer Engineering
+                    </h3>
+
+                    <div class="university">
+                        Systems & Networks Engineering
+                    </div>
+
+                    <p>
+                        Currently completing my final year of Computer
+                        Engineering studies, with a particular focus on
+                        systems, networks, cybersecurity, cloud
+                        infrastructure and secure architecture.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         SECURITY PHILOSOPHY
+    ========================================================== -->
+
+    <section>
+
+        <div class="container">
+
+            <div class="security-box">
+
+                <div>
+
+                    <div class="section-number">
+                        ENGINEERING_MINDSET
+                    </div>
+
+                    <h3>
+                        Security isn't an add-on.
+                    </h3>
+
+                    <p>
+                        I believe security should be considered from the
+                        architecture stage rather than added after a
+                        system is already built.
+                    </p>
+
+                    <p style="margin-top:15px;">
+                        That's why my projects combine software with
+                        infrastructure, networking, authentication,
+                        encryption, resilience and monitoring.
+                    </p>
+
+                </div>
+
+
+                <div class="security-list">
+
+                    <div>
+                        <span>✓</span>
+                        Secure Architecture
+                    </div>
+
+                    <div>
+                        <span>✓</span>
+                        Network Segmentation
+                    </div>
+
+                    <div>
+                        <span>✓</span>
+                        Authentication & MFA
+                    </div>
+
+                    <div>
+                        <span>✓</span>
+                        Encryption
+                    </div>
+
+                    <div>
+                        <span>✓</span>
+                        Backup & Replication
+                    </div>
+
+                    <div>
+                        <span>✓</span>
+                        Monitoring & Detection
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         CONTACT
+    ========================================================== -->
+
+    <section id="contact">
+
+        <div class="container">
+
+            <div class="contact-box">
+
+                <div class="section-number">
+                    06 / CONTACT
+                </div>
+
+                <h2>
+                    Let's connect.
+                </h2>
+
+                <p>
+                    Interested in cybersecurity, systems engineering,
+                    networking, infrastructure or technology?
+                    Feel free to reach out.
+                </p>
+
+
+                <div class="contact-links">
+
+                    <!-- Replace these with your real links -->
+
+                    <a
+                        href="mailto:salah@salcorp.org"
+                        class="contact-link"
+                    >
+                        ✉ Email
+                    </a>
+
+                    <a
+                        href="https://github.com/Salaha1"
+                        target="_blank"
+                        class="contact-link"
+                    >
+                        GitHub
+                    </a>
+
+                    <a
+                        href="https://www.linkedin.com/in/salah-atallah-053253240/"
+                        target="_blank"
+                        class="contact-link"
+                    >
+                        LinkedIn
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================== -->
+
+    <footer>
+
+        <div class="container">
+
+            <p>
+                © <span id="year"></span> Salah.
+                Built with HTML, CSS & curiosity.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================================================
+         JAVASCRIPT
+    ========================================================== -->
+
+    <script>
+
+        // Automatically update copyright year
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+
+        // Small navbar effect when scrolling
+
+        const nav = document.querySelector("nav");
+
+        window.addEventListener("scroll", () => {
+
+            if (window.scrollY > 30) {
+
+                nav.style.background =
+                    "rgba(7, 11, 20, 0.92)";
+
+            } else {
+
+                nav.style.background =
+                    "rgba(7, 11, 20, 0.75)";
+
+            }
+
+        });
+
+    </script>
+
 </body>
 </html>
