@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: firewall game and subnet calculator | Salah Atallah</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f7fa;--card:#fff;--text:#14213d;--line:#d5dbe6;--accent:#1d4ed8;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1626;--card:#162136;--text:#e8edf7;--line:#2b3956;--accent:#7cabff;--on:#0e1626}}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(100% - 2rem,40rem);padding-block:1.5rem 3rem;background:var(--bg);color:var(--text);font:1rem/1.6 system-ui,sans-serif}
+a{color:var(--accent)}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1.25rem;margin-top:1.5rem}
+button,input{font:inherit;padding:.7rem 1.1rem;border-radius:6px;border:2px solid var(--accent)}
+button{background:var(--accent);color:var(--on);cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+input{width:100%;background:var(--bg);color:var(--text)}
+.row{display:flex;gap:.75rem;flex-wrap:wrap}
+#packet{font:1.3rem monospace;text-align:center;padding:1.5rem;border:2px dashed var(--line);margin-block:1rem}
+dl{display:grid;grid-template-columns:auto 1fr;gap:.25rem 1rem}
+dd{margin:0;font-family:monospace}
+</style>
+</head>
+<body>
+<a href="index.html">Back to home</a>
+<h1>Lab</h1>
+
+<section>
+<h2>Firewall defender</h2>
+<p>Allow only <b>TCP 22 from 10.x.x.x</b>, <b>TCP 443 from anywhere</b> and <b>UDP 53 from 10.x.x.x</b>. Block everything else. You have 45 seconds. Keys: A to allow, B to block.</p>
+<p>Score: <b id="score">0</b> · Time: <b id="time">45</b> · Best: <b id="best">0</b></p>
+<div id="packet">Ready?</div>
+<div class="row"><button id="start">Start</button><button id="allow" disabled>Allow</button><button id="block" disabled>Block</button></div>
+<p id="msg" aria-live="polite"></p>
+</section>
+
+<section>
+<h2>Subnet calculator</h2>
+<label for="cidr">IPv4 address with prefix</label>
+<input id="cidr" value="192.168.1.10/24" autocomplete="off" spellcheck="false">
+<dl id="out" aria-live="polite"></dl>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+let score=0,time=0,best=0,timer,good;
+try{best=Number(localStorage.getItem('fwBest'))||0}catch(e){}
+$('best').textContent=best;
+
+function next(){
+  const proto=pick(['TCP','TCP','UDP']), port=pick([22,443,53,22,443,53,23,80,3389,445]);
+  const inside=Math.random()<.55;
+  const ip=(inside?'10.0.':'203.0.')+pick([1,5,9])+'.'+pick([4,20,77]);
+  good=(proto==='TCP'&&port===443)||(inside&&((proto==='TCP'&&port===22)||(proto==='UDP'&&port===53)));
+  $('packet').textContent=proto+' '+port+' from '+ip;
+}
+function playing(on){$('allow').disabled=$('block').disabled=!on;$('start').disabled=on}
+function answer(allow){
+  if($('allow').disabled)return;
+  const right=allow===good;
+  score+=right?1:-1;
+  $('score').textContent=score;
+  $('msg').textContent=right?'Correct.':'Wrong: '+$('packet').textContent+' should be '+(good?'allowed.':'blocked.');
+  next();
+}
+$('start').onclick=()=>{
+  score=0;time=45;$('score').textContent=0;$('time').textContent=time;$('msg').textContent='';
+  playing(true);next();
+  timer=setInterval(()=>{
+    $('time').textContent=--time;
+    if(time>0)return;
+    clearInterval(timer);playing(false);
+    best=Math.max(best,score);$('best').textContent=best;
+    try{localStorage.setItem('fwBest',best)}catch(e){}
+    $('packet').textContent='Time’s up: '+score+' points';
+  },1000);
+};
+$('allow').onclick=()=>answer(true);
+$('block').onclick=()=>answer(false);
+addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'||e.repeat||e.ctrlKey||e.metaKey)return;
+  const k=e.key.toLowerCase();
+  if(k==='a')answer(true);
+  if(k==='b')answer(false);
+});
+
+const str=n=>[24,16,8,0].map(s=>(n>>>s)&255).join('.');
+function calc(){
+  const m=$('cidr').value.trim().match(/^(\d+)\.(\d+)\.(\d+)\.(\d+)\/(\d+)$/);
+  const v=m&&m.slice(1).map(Number);
+  if(!v||v.slice(0,4).some(x=>x>255)||v[4]>32){$('out').innerHTML='<dt>Enter something like 10.0.0.1/16</dt>';return}
+  const p=v[4], ip=((v[0]<<24)|(v[1]<<16)|(v[2]<<8)|v[3])>>>0;
+  const mask=p?(0xffffffff<<(32-p))>>>0:0;
+  const net=(ip&mask)>>>0, last=(net|~mask)>>>0, size=2**(32-p);
+  const rows={Mask:str(mask),Network:str(net),[p<31?'Broadcast':'Last address']:str(last),
+    'First host':str(p<31?net+1:net),'Last host':str(p<31?last-1:last),'Usable hosts':(p<31?size-2:size).toLocaleString()};
+  $('out').innerHTML=Object.entries(rows).map(([k,x])=>'<dt>'+k+'</dt><dd>'+x+'</dd>').join('');
+}
+$('cidr').oninput=calc;
+calc();
+</script>
+</body>
+</html>
